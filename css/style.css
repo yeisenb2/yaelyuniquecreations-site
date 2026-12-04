@@ -1,24 +1,65 @@
+/* =================================================================
+   Chalkboard theme
+   The whole site sits on a chalkboard; text is "written in chalk",
+   home-page categories hang from clothespins on a twine line, and
+   product photos are instant photos stuck to the board.
+   ================================================================= */
+
 /* ---------- Tokens ---------- */
 :root {
-  --ink: #181614;
-  --paper: #F5F2EA;
-  --paper-dim: #EAE5D8;
-  --brass: #A97C43;
-  --line: rgba(24, 22, 20, 0.15);
+  --board: #27342d;                         /* chalkboard green-black */
+  --chalk: #f2efe6;                         /* white chalk */
+  --chalk-dim: rgba(242, 239, 230, 0.72);   /* lighter pressure */
+  --chalk-faint: rgba(242, 239, 230, 0.35); /* lines and rules */
+  --chalk-yellow: #f3df8b;
+  --chalk-pink: #f2b5c4;
+  --chalk-blue: #a8d4e6;
+  --photo-paper: #fbfaf4;                   /* instant-photo frame */
+  --marker: #2d2a26;                        /* handwriting on the photos */
+  --twine: #c9ab80;
+  --wood: #7a5534;
+
+  --font-chalk: 'Cabin Sketch', 'Patrick Hand', cursive;
+  --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+  --font-marker: 'Caveat', 'Patrick Hand', cursive;
 }
 
 * { box-sizing: border-box; }
 
+/* ---------- The board ---------- */
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Lora', Georgia, serif;
-  line-height: 1.6;
+  min-height: 100vh;
+  color: var(--chalk);
+  font-family: var(--font-hand);
+  font-size: 18px;
+  line-height: 1.55;
+  background-color: var(--board);
+  background-image:
+    /* fine chalk dust */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    /* old eraser smudges */
+    radial-gradient(ellipse 60% 40% at 18% 12%, rgba(255, 255, 255, 0.07), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 82% 48%, rgba(255, 255, 255, 0.05), transparent 70%),
+    radial-gradient(ellipse 70% 30% at 40% 88%, rgba(255, 255, 255, 0.05), transparent 70%),
+    linear-gradient(170deg, rgba(255, 255, 255, 0.03), transparent 40%, rgba(0, 0, 0, 0.12));
+  /* wooden frame around the board */
+  box-shadow:
+    inset 0 0 0 10px var(--wood),
+    inset 0 0 0 12px #5c3e24,
+    inset 0 0 80px 10px rgba(0, 0, 0, 0.45);
 }
 
-h1, h2, h3, .wordmark, .btn, .filter-btn, .hero-kicker, .step-num {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+/* chalk text: slightly soft, powdery edges */
+body, h1, h2, h3 {
+  text-shadow:
+    0 0 1px rgba(242, 239, 230, 0.55),
+    1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+h1, h2, h3, .wordmark, .btn, .hero-kicker, .step-num {
+  font-family: var(--font-chalk);
+  font-weight: 700;
 }
 
 a { color: inherit; }
@@ -28,26 +69,34 @@ a { color: inherit; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px 48px;
-  border-bottom: 1px solid var(--line);
+  padding: 30px 48px 22px;
+  border-bottom: 2px dashed var(--chalk-faint);
+  margin: 0 12px;
 }
 
 .wordmark {
-  font-weight: 600;
-  font-size: 18px;
+  font-size: 22px;
   text-decoration: none;
-  letter-spacing: -0.01em;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.wordmark-icon { width: 22px; height: 22px; }
+.wordmark-icon {
+  width: 24px;
+  height: 24px;
+  filter: invert(1) opacity(0.9);   /* black logo drawn in white chalk */
+}
 
 .main-nav { display: flex; gap: 32px; }
-.main-nav a { text-decoration: none; font-size: 15px; font-weight: 500; }
-.main-nav a:hover { color: var(--brass); }
-.main-nav a.active-nav { color: var(--brass); text-decoration: underline; text-underline-offset: 4px; }
+.main-nav a { text-decoration: none; font-size: 19px; }
+.main-nav a:hover { color: var(--chalk-yellow); }
+.main-nav a.active-nav {
+  color: var(--chalk-yellow);
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
 
 /* ---------- Hero ---------- */
 .hero {
@@ -55,7 +104,7 @@ a { color: inherit; }
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 48px;
-  padding: 80px 48px;
+  padding: 72px 48px;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -68,115 +117,155 @@ a { color: inherit; }
   justify-self: center;
 }
 
+/* the animated spiral logo, drawn in chalk */
+.hero-motif .logo-pen { stroke: var(--chalk); }
+
 .hero-kicker {
   margin: 0 0 12px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--brass);
+  font-size: 18px;
+  color: var(--chalk-yellow);
 }
 
 .hero-text h1 {
   margin: 0 0 20px;
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.12;
+  font-weight: 400;
 }
 
 .hero-lede {
-  margin: 0 0 28px;
+  margin: 0 0 30px;
   max-width: 42ch;
-  color: #4a4540;
+  color: var(--chalk-dim);
+  font-size: 20px;
 }
 
+/* chalk-drawn button: a hand-drawn box */
 .btn {
   display: inline-block;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
-  padding: 13px 24px;
-  border: 1px solid var(--ink);
+  font-size: 20px;
+  padding: 10px 26px;
+  border: 2px solid var(--chalk);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  transform: rotate(-1deg);
+  transition: transform 0.2s, color 0.2s, border-color 0.2s, background 0.2s;
 }
 
-.btn-primary {
-  background: var(--ink);
-  color: var(--paper);
+.btn-primary { color: var(--chalk); background: rgba(242, 239, 230, 0.04); }
+
+.btn-primary:hover {
+  color: var(--chalk-yellow);
+  border-color: var(--chalk-yellow);
+  background: rgba(243, 223, 139, 0.08);
+  transform: rotate(1deg) scale(1.03);
 }
 
-.btn-primary:hover { background: var(--brass); border-color: var(--brass); }
-
-/* ---------- Catalog ---------- */
-.catalog {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 64px 48px 88px;
-}
+/* ---------- Catalog: photos on a clothesline ---------- */
+.catalog { padding: 40px 48px 96px; }
 
 .catalog-head {
   max-width: 1200px;
   margin: 0 auto;
+  text-align: center;
 }
 
-.catalog-head h2 { margin: 0; font-size: 28px; }
-.catalog-lede { margin: 8px 0 0; color: #b9b4a8; max-width: 60ch; }
+.catalog-head h2 {
+  display: inline-block;
+  margin: 0;
+  font-size: 44px;
+  font-weight: 400;
+  border-bottom: 2px solid var(--chalk-faint);
+  padding: 0 18px 4px;
+}
+
+.catalog-lede {
+  margin: 14px auto 0;
+  color: var(--chalk-dim);
+  max-width: 60ch;
+  font-size: 20px;
+}
 
 .category-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  max-width: 1200px;
-  margin: 24px auto 0;
+  --gap: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  column-gap: var(--gap);
+  row-gap: 64px;
+  max-width: 1100px;
+  margin: 72px auto 0;
 }
 
+/* each card is one spot on the line: the twine and the clothespin stay
+   still, and the photo underneath hangs from the pin */
 .category-card {
-  background: var(--ink);
-  padding: 20px;
-  text-decoration: none;
-  color: var(--paper);
+  position: relative;
   display: block;
+  flex: 0 0 230px;
+  margin-top: var(--drop);
+  text-decoration: none;
+  color: var(--marker);
+  text-shadow: none;
 }
 
-.category-card:hover { background: #24211d; }
+/* the instant photo */
+.polaroid {
+  --tilt: -2.5deg;
+  display: block;
+  background: var(--photo-paper);
+  padding: 12px 12px 0;
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 0;
+  transition: transform 0.6s cubic-bezier(.3, 1.6, .5, 1), box-shadow 0.3s;
+}
+
+.category-card:nth-child(3n+2) .polaroid { --tilt: 1.8deg; }
+.category-card:nth-child(3n) .polaroid { --tilt: -1deg; }
+.category-card:nth-child(4n) .polaroid { --tilt: 2.6deg; }
+
+/* hover: the photo swings on its pin */
+.category-card:hover .polaroid,
+.category-card:focus-visible .polaroid {
+  transform: rotate(calc(var(--tilt) * -0.8));
+  box-shadow: 0 18px 26px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.category-card:focus-visible { outline: none; }
+.category-card:focus-visible .polaroid { outline: 3px dashed var(--chalk-yellow); outline-offset: 6px; }
 
 .category-photo {
   aspect-ratio: 1 / 1;
-  background: rgba(255, 255, 255, 0.06);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  color: #8a8071;
-  margin-bottom: 14px;
-  text-align: center;
-  border: 1px solid transparent;
+  background: #d9d5ca;
   overflow: hidden;
 }
 
 .category-photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.category-card:hover .category-photo { border-color: var(--brass); }
-
+/* handwritten caption on the white strip */
 .category-name {
   margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.3;
+  padding: 10px 6px 14px;
+  font-family: var(--font-marker);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--marker);
+  text-shadow: none;
 }
 
 /* ---------- Process ---------- */
-.process {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 64px 48px;
-}
+.process { padding: 64px 48px; }
 
-.process h2 { margin: 0 0 32px; max-width: 1200px; margin-inline: auto; }
+.process h2 { margin: 0 auto 32px; max-width: 1200px; font-size: 36px; font-weight: 400; }
 
 .process-steps {
   list-style: none;
@@ -189,32 +278,34 @@ a { color: inherit; }
 }
 
 .process-steps li { display: flex; flex-direction: column; gap: 12px; }
-.step-num { color: var(--brass); font-weight: 600; font-size: 14px; }
-.process-steps p { margin: 0; color: #d8d3c8; }
+.step-num { color: var(--chalk-yellow); font-size: 20px; }
+.process-steps p { margin: 0; color: var(--chalk-dim); }
 
 /* ---------- Order ---------- */
 .order {
   padding: 72px 48px;
-  max-width: 620px;
+  max-width: 660px;
   margin: 0 auto;
   text-align: center;
 }
 
-.order h2 { margin: 0 0 16px; }
-.order p { color: #4a4540; margin-bottom: 28px; }
+.order h2 { margin: 0 0 16px; font-size: 38px; font-weight: 400; }
+.order p { color: var(--chalk-dim); margin-bottom: 30px; font-size: 20px; }
+.order p a { color: var(--chalk-yellow); }
 
 /* ---------- Footer ---------- */
 .site-footer {
   display: flex;
   justify-content: space-between;
-  padding: 24px 48px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: #8a8071;
+  padding: 24px 48px 34px;
+  margin: 0 12px;
+  border-top: 2px dashed var(--chalk-faint);
+  font-size: 16px;
+  color: var(--chalk-dim);
 }
 
 .site-footer a { text-decoration: none; }
-.site-footer a:hover { color: var(--brass); }
+.site-footer a:hover { color: var(--chalk-yellow); }
 
 /* ---------- Category subpages ---------- */
 .page-header {
@@ -224,71 +315,141 @@ a { color: inherit; }
 }
 
 .breadcrumb {
-  font-size: 14px;
+  font-size: 18px;
   text-decoration: none;
-  color: #6a655c;
+  color: var(--chalk-dim);
 }
 
-.breadcrumb:hover { color: var(--brass); }
+.breadcrumb:hover { color: var(--chalk-yellow); }
 
 .page-header h1 {
-  margin: 16px 0 0;
-  font-size: clamp(28px, 4vw, 40px);
-  font-weight: 700;
+  margin: 14px 0 0;
+  font-size: clamp(34px, 4.4vw, 52px);
+  font-weight: 400;
 }
 
 .page-lede {
   margin: 10px 0 0;
-  font-size: 16px;
-  color: #4a4540;
+  font-size: 20px;
+  color: var(--chalk-dim);
   max-width: 90ch;
 }
 
 .products {
-  padding: 32px 48px 88px;
+  padding: 40px 48px 88px;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .product-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+  --gap: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  column-gap: var(--gap);
+  row-gap: 72px;
+  padding-top: 34px;
 }
 
-.product-grid--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
+/* each product hangs on the line like the home-page categories:
+   twine and clothespin stay still, the photo swings from the pin */
 .product {
-  background: var(--paper);
-  padding: 20px;
+  position: relative;
+  padding: 0;
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+  margin-top: var(--drop);
 }
 
+.product-grid--2 .product { flex-basis: calc((100% - var(--gap)) / 2); }
+
+/* never leave one photo alone on the last line: when 3-per-row would leave
+   a single photo over (4, 7, 10... products), the last four hang 2 and 2.
+   A hair of extra side margin stops a third photo fitting on those lines. */
+.product-grid:not(.product-grid--2):has(> .product:first-child:nth-last-child(3n+1):not(:only-child)) > .product:nth-last-child(-n+4) {
+  margin-inline: 1px;
+}
+
+/* 2-per-row pages: an odd number of products ends with a row of 3 */
+.product-grid--2:has(> .product:first-child:nth-last-child(2n+1):not(:only-child)) > .product:nth-last-child(-n+3) {
+  flex-basis: calc((100% - 2 * var(--gap)) / 3);
+}
+
+/* each photo hangs a little higher or lower, so the line zigzags */
+.category-card, .product { --drop: 10px; }
+.category-card:nth-child(2n), .product:nth-child(2n) { --drop: 26px; }
+.category-card:nth-child(3n), .product:nth-child(3n) { --drop: 2px; }
+.category-card:nth-child(5n), .product:nth-child(5n) { --drop: 18px; }
+
+.product::before,
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: calc(-30px - var(--drop));
+  left: calc(var(--gap) / -2 - 1px);
+  right: calc(var(--gap) / -2 - 1px);
+  height: calc(var(--drop) + 11px);
+  /* a soft curve: level halfway between photos, easing down into the pin */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 3 C22 3 34 97 50 97 C66 97 78 3 100 3' fill='none' stroke='%23000' stroke-opacity='.3' stroke-width='3' vector-effect='non-scaling-stroke' transform='translate(0 2)'/%3E%3Cpath d='M0 3 C22 3 34 97 50 97 C66 97 78 3 100 3' fill='none' stroke='%23c9ab80' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.product::after,
+.category-card::after {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 14px;
+  height: 46px;
+  transform: translateX(-50%);
+  border-radius: 3px 3px 4px 4px;
+  background:
+    linear-gradient(to bottom, transparent 34%, #8d8d8d 34%, #d0d0d0 38%, #6f6f6f 42%, transparent 42%),
+    linear-gradient(90deg, transparent 46%, rgba(60, 35, 15, 0.55) 46% 54%, transparent 54%),
+    linear-gradient(90deg, #a87943, #e2bd8e 40%, #c99a62 70%, #9a6c3b);
+  box-shadow: 2px 3px 4px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* product photos: instant photos hanging from the pin */
 .product-photo {
   all: unset;
   box-sizing: border-box;
   cursor: pointer;
-  aspect-ratio: 1 / 1;
-  background: var(--paper-dim);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  color: #8a8071;
-  margin-bottom: 14px;
-  text-align: center;
-  overflow: hidden;
-}
-
-.product-photo:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-
-.product-photo {
   position: relative;
+  display: block;
   width: 100%;
+  aspect-ratio: 1 / 1.08;
+  background: #d9d5ca;
+  border: 11px solid var(--photo-paper);
+  border-bottom-width: 34px;
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: 22px;
+  overflow: hidden;
+  --tilt: -2.2deg;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 0;
+  transition: transform 0.6s cubic-bezier(.3, 1.6, .5, 1), box-shadow 0.3s;
+  color: #6a655c;
+  font-size: 15px;
+  text-align: center;
 }
+
+.product:nth-child(3n+2) .product-photo { --tilt: 1.8deg; }
+.product:nth-child(3n) .product-photo { --tilt: -1deg; }
+.product:nth-child(4n) .product-photo { --tilt: 2.4deg; }
+
+/* hover: the photo swings on its pin */
+.product:hover .product-photo,
+.product-photo:focus-visible {
+  transform: rotate(calc(var(--tilt) * -0.8));
+  box-shadow: 0 18px 26px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.product-photo:focus-visible { outline: 3px dashed var(--chalk-yellow); outline-offset: 6px; }
 
 .product-photo img {
   position: absolute;
@@ -298,15 +459,15 @@ a { color: inherit; }
   object-fit: cover;
 }
 
-.product-name { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
-.product-detail { margin: 0; font-size: 14px; color: #6a655c; }
-.product-note { margin: 6px 0 0; font-size: 13px; color: #8a8071; line-height: 1.5; }
+.product-name { margin: 0 0 4px; font-size: 24px; font-weight: 400; line-height: 1.2; }
+.product-detail { margin: 0; font-size: 19px; color: var(--chalk-yellow); }
+.product-note { margin: 6px 0 0; font-size: 17px; color: var(--chalk-dim); line-height: 1.45; }
 
 /* ---------- Lightbox ---------- */
 .lightbox-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(24, 22, 20, 0.92);
+  background: rgba(22, 30, 26, 0.95);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -320,33 +481,39 @@ a { color: inherit; }
   max-width: min(90vw, 720px);
   max-height: 80vh;
   object-fit: contain;
+  border: 10px solid var(--photo-paper);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 
 .lightbox-btn {
   all: unset;
   cursor: pointer;
-  color: var(--paper);
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: 15px;
-  font-weight: 600;
+  color: var(--chalk);
+  font-family: var(--font-chalk);
+  font-size: 18px;
   padding: 10px 14px;
 }
 
-.lightbox-btn:hover { color: var(--brass); }
-.lightbox-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.lightbox-btn:hover { color: var(--chalk-yellow); }
+.lightbox-btn:focus-visible { outline: 2px dashed var(--chalk-yellow); outline-offset: 2px; }
 .lightbox-btn[hidden] { display: none; }
 
-.lightbox-close { position: absolute; top: 20px; right: 28px; font-size: 28px; }
-.lightbox-prev { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 28px; }
-.lightbox-next { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 28px; }
+.lightbox-close { position: absolute; top: 20px; right: 28px; font-size: 34px; }
+.lightbox-prev { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 34px; }
+.lightbox-next { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 34px; }
 
 .lightbox-counter {
   position: absolute;
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  color: #b9b4a8;
-  font-size: 13px;
+  color: var(--chalk-dim);
+  font-size: 17px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .polaroid, .product-photo, .btn { transition: none; }
 }
 
 /* ---------- Responsive (keep this block LAST) ---------- */
@@ -356,7 +523,18 @@ a { color: inherit; }
   .site-header, .catalog, .process, .order, .site-footer, .page-header, .products { padding-left: 24px; padding-right: 24px; }
   .site-header { flex-direction: column; align-items: flex-start; gap: 16px; }
   .main-nav { gap: 20px; }
-  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .category-grid { --gap: 28px; row-gap: 56px; }
+  .category-card { flex-basis: calc((100% - var(--gap)) / 2); }
+  .category-name { font-size: 22px; }
+  .product-grid { --gap: 28px; row-gap: 64px; }
+  .product, .product-grid--2 .product { flex-basis: calc((100% - var(--gap)) / 2); }
+  /* on phones everything is 2 per row: switch off the 3-per-row rule... */
+  .product-grid:not(.product-grid--2):has(> .product:first-child:nth-last-child(3n+1):not(:only-child)) > .product:nth-last-child(-n+4) {
+    margin-inline: 0;
+  }
+  /* ...and an odd number of products ends with a row of 3 */
+  .product-grid:has(> .product:first-child:nth-last-child(2n+1):not(:only-child)) > .product:nth-last-child(-n+3) {
+    flex-basis: calc((100% - 2 * var(--gap)) / 3);
+  }
   .process-steps { grid-template-columns: 1fr; }
 }
