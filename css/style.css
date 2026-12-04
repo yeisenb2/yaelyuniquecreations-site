@@ -281,7 +281,7 @@ a { color: inherit; }
 .step-num { color: var(--chalk-yellow); font-size: 20px; }
 .process-steps p { margin: 0; color: var(--chalk-dim); }
 
-/* ---------- My Story ---------- */
+/* ---------- Our Story ---------- */
 .story {
   max-width: 1200px;
   margin: 0 auto 56px;
@@ -317,7 +317,7 @@ a { color: inherit; }
 
 .story-cta a:hover { color: var(--chalk-pink); }
 
-/* ---------- Boutique flyers and photos (My Story) ---------- */
+/* ---------- Boutique flyers and photos (Our Story) ---------- */
 .boutiques {
   padding: 24px 48px 56px;
   max-width: 1200px;
