@@ -461,11 +461,6 @@ button.category-card {
   margin-inline: 1px;
 }
 
-/* 2-per-row pages: an odd number of products ends with a row of 3 */
-.product-grid--2:has(> .product:first-child:nth-last-child(2n+1):not(:only-child)) > .product:nth-last-child(-n+3) {
-  flex-basis: calc((100% - 2 * var(--gap)) / 3);
-}
-
 /* each photo hangs a little higher or lower, so the line zigzags */
 .category-card, .product { --drop: 10px; }
 .category-card:nth-child(2n), .product:nth-child(2n) { --drop: 26px; }
@@ -619,13 +614,10 @@ button.category-card {
   .category-name { font-size: 22px; }
   .product-grid { --gap: 28px; row-gap: 64px; }
   .product, .product-grid--2 .product { flex-basis: calc((100% - var(--gap)) / 2); }
-  /* on phones everything is 2 per row: switch off the 3-per-row rule... */
+  /* on phones everything is 2 per row and the same size: switch off the
+     3-per-row rule (an odd last photo simply hangs centred) */
   .product-grid:not(.product-grid--2):has(> .product:first-child:nth-last-child(3n+1):not(:only-child)) > .product:nth-last-child(-n+4) {
     margin-inline: 0;
-  }
-  /* ...and an odd number of products ends with a row of 3 */
-  .product-grid:has(> .product:first-child:nth-last-child(2n+1):not(:only-child)) > .product:nth-last-child(-n+3) {
-    flex-basis: calc((100% - 2 * var(--gap)) / 3);
   }
   .process-steps { grid-template-columns: 1fr; }
   .story-photos { float: none; width: 100%; margin: 8px 0 32px; }
