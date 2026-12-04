@@ -31,24 +31,20 @@
   <section class="products">
     <div class="product-grid">
       <article class="product">
-        <div class="product-photo">[Product photo]</div>
-        <h3 class="product-name">[Piece name]</h3>
-        <p class="product-detail">[Material &amp; style] &middot; [$Price]</p>
+        <button type="button" class="product-photo" data-images="images/ambulance1.jpg,images/ambulance2.jpg,images/ambulance3.jpg,images/ambulance4.jpg">
+          <img src="images/ambulance1.jpg" alt="Ambulance key chain &amp; earrings">
+        </button>
+        <h3 class="product-name">Ambulance key chain &amp; earrings</h3>
+        <p class="product-detail">PLA &middot; $5&ndash;$15</p>
+        <p class="product-note">Key chains and earrings can be customized for any occasion!</p>
       </article>
       <article class="product">
-        <div class="product-photo">[Product photo]</div>
-        <h3 class="product-name">[Piece name]</h3>
-        <p class="product-detail">[Material &amp; style] &middot; [$Price]</p>
-      </article>
-      <article class="product">
-        <div class="product-photo">[Product photo]</div>
-        <h3 class="product-name">[Piece name]</h3>
-        <p class="product-detail">[Material &amp; style] &middot; [$Price]</p>
-      </article>
-      <article class="product">
-        <div class="product-photo">[Product photo]</div>
-        <h3 class="product-name">[Piece name]</h3>
-        <p class="product-detail">[Material &amp; style] &middot; [$Price]</p>
+        <button type="button" class="product-photo" data-images="images/grit1.jpg,images/grit2.jpg,images/grit3.jpg,images/grit4.jpg,images/grit5.jpg">
+          <img src="images/grit1.jpg" alt="Grit key chains">
+        </button>
+        <h3 class="product-name">Grit key chains</h3>
+        <p class="product-detail">PLA &middot; $5&ndash;$15</p>
+        <p class="product-note">Key chains custom designed for Bruriah High School Shabbaton!</p>
       </article>
     </div>
   </section>
@@ -63,6 +59,14 @@
     <span>&copy; yaelyuniquecreations</span>
     <a href="https://instagram.com/yaelyuniquecreations" target="_blank" rel="noopener">@yaelyuniquecreations</a>
   </footer>
+
+  <div class="lightbox-overlay" hidden>
+    <button type="button" class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo">&larr;</button>
+    <img class="lightbox-img" src="" alt="Product photo, enlarged">
+    <button type="button" class="lightbox-btn lightbox-next" aria-label="Next photo">&rarr;</button>
+    <div class="lightbox-counter"></div>
+  </div>
 
   <script src="js/main.js"></script>
 </body>
