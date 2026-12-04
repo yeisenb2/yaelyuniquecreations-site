@@ -143,28 +143,6 @@ a { color: inherit; }
   font-size: 20px;
 }
 
-/* computers: the logo is exactly as tall as the white text beside it,
-   from the top of the headline to the bottom of the "See the pieces" button */
-@media (min-width: 861px) {
-  .hero {
-    position: relative;
-    grid-template-rows: auto auto auto auto;
-    row-gap: 0;
-    align-items: start;
-  }
-  .hero-text { display: contents; }          /* its lines join the hero grid */
-  .hero-text > * { grid-column: 2; }
-  .hero-text .btn { justify-self: start; }
-  .hero-motif {
-    position: absolute;                      /* sized by its grid area, not by itself */
-    grid-column: 1 / 2;
-    grid-row: 2 / 5;                          /* headline row through button row */
-    top: 0; bottom: 0; left: 0; right: 0;
-    width: 100%; height: 100%;
-    max-width: none;
-  }
-}
-
 /* chalk-drawn button: a hand-drawn box */
 .btn {
   display: inline-block;
