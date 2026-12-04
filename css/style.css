@@ -403,7 +403,8 @@ button.category-card {
   color: var(--chalk-dim);
 }
 
-.site-footer a { text-decoration: none; }
+.site-footer a { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.footer-ig { flex: none; }   /* drawn in the link's own colour, so it turns yellow on hover too */
 .site-footer a:hover { color: var(--chalk-yellow); }
 
 /* ---------- Category subpages ---------- */
