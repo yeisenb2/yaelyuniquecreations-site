@@ -62,7 +62,7 @@ if (overlay) {
   // on ANY product-photo button, present now or added later, rather
   // than wiring up each one individually.
   document.addEventListener('click', (event) => {
-    const photoBtn = event.target.closest('.product-photo');
+    const photoBtn = event.target.closest('[data-images]');
     if (photoBtn) {
       const images = photoBtn.dataset.images.split(',').map((s) => s.trim());
       open(images);

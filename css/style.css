@@ -281,6 +281,95 @@ a { color: inherit; }
 .step-num { color: var(--chalk-yellow); font-size: 20px; }
 .process-steps p { margin: 0; color: var(--chalk-dim); }
 
+/* ---------- My Story ---------- */
+.story {
+  max-width: 1200px;
+  margin: 0 auto 56px;
+  display: flow-root;   /* keeps the floating photo lines inside the story */
+}
+
+.story p {
+  max-width: 70ch;   /* comfortable line length for reading */
+  margin: 0 0 18px;
+  font-size: 21px;
+  line-height: 1.6;
+  color: var(--chalk-dim);
+}
+
+.story p:first-child {
+  font-family: var(--font-chalk);
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--chalk);
+}
+
+.story-cta { margin-top: 30px !important; }
+
+.story-cta a {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--chalk-yellow);
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+
+.story-cta a:hover { color: var(--chalk-pink); }
+
+/* ---------- Boutique flyers and photos (My Story) ---------- */
+.boutiques {
+  padding: 24px 48px 56px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.boutiques h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 38px;
+  font-weight: 400;
+}
+
+/* these hanging photos are buttons (they open the photo viewer) */
+button.category-card {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.category-card .category-name { display: block; }
+
+/* flyers hang a little wider and are shown whole, never cropped */
+.flyer-card { flex-basis: 300px; }
+.flyer-card .category-photo { display: block; aspect-ratio: auto; }
+.flyer-card .category-photo img { height: auto; }
+.flyer-card .category-name { font-size: 23px; }
+
+/* the story's photos: short clotheslines floating to the right of the text */
+.story-photos {
+  float: right;
+  clear: right;
+  width: 50%;
+  margin: 4px 0 22px 44px;
+  padding-top: 36px;
+}
+
+.story-photos .category-grid { --gap: 16px; margin: 0; row-gap: 48px; }
+.story-photos .category-card { flex-basis: calc((100% - 3 * var(--gap)) / 4); }
+
+/* a single larger photo beside the story */
+.story-photos--single { width: 38%; }
+.story-photos--single .category-card { flex-basis: 100%; }
+
+/* fair photos: no caption, just the classic white strip at the bottom */
+.fair-card .polaroid { padding-bottom: 30px; }
+.fair-card .category-photo { display: block; aspect-ratio: auto; }   /* each photo keeps its own shape, tall or wide */
+.fair-card .category-photo img { height: auto; }
+
 /* ---------- Order ---------- */
 .order {
   padding: 72px 48px;
@@ -539,4 +628,5 @@ a { color: inherit; }
     flex-basis: calc((100% - 2 * var(--gap)) / 3);
   }
   .process-steps { grid-template-columns: 1fr; }
+  .story-photos { float: none; width: 100%; margin: 8px 0 32px; }
 }
