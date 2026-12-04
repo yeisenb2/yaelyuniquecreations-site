@@ -86,3 +86,22 @@ if (overlay) {
     if (event.key === 'ArrowRight') showNext();
   });
 }
+
+// ---------------------------------------------------------------
+// Home page logo animation: replay on hover
+//
+// The hero logo is an SVG written straight into index.html. Its own
+// CSS "draws" the spiral line by line when the page loads; here we
+// restart that drawing each time the mouse moves onto the logo.
+// ---------------------------------------------------------------
+
+const heroLogo = document.querySelector('svg.hero-motif');
+
+if (heroLogo) {
+  // Swapping in a fresh copy of the logo's insides makes the browser
+  // start the drawing animation again from the beginning.
+  const logoMarkup = heroLogo.innerHTML;
+  heroLogo.addEventListener('mouseenter', () => {
+    heroLogo.innerHTML = logoMarkup;
+  });
+}
