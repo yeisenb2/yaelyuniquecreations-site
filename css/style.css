@@ -113,12 +113,17 @@ a { color: inherit; }
   display: block;
   width: 100%;
   height: auto;
-  max-width: 380px;
+  max-width: 405px;
   justify-self: center;
 }
 
 /* the animated spiral logo, drawn in chalk */
-.hero-motif .logo-pen { stroke: var(--chalk); }
+.hero-motif .logo-pen { stroke: var(--chalk-yellow); opacity: 0.85; }   /* same yellow as the kicker */
+
+/* computers: nudged ~20px lower beside the text */
+@media (min-width: 861px) {
+  .hero-motif { position: relative; top: 20px; }
+}
 
 .hero-kicker {
   margin: 0 0 12px;
