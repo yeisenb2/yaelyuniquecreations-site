@@ -292,6 +292,8 @@ a { color: inherit; }
 .order h2 { margin: 0 0 16px; font-size: 38px; font-weight: 400; }
 .order p { color: var(--chalk-dim); margin-bottom: 30px; font-size: 20px; }
 .order p a { color: var(--chalk-yellow); }
+.order p + p.order-custom { margin-top: -18px; }
+.order .btn { margin: 6px 7px; }   /* space between the two buttons, also when they stack on narrow phones */
 
 /* ---------- Footer ---------- */
 .site-footer {
