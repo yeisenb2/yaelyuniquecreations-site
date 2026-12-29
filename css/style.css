@@ -503,11 +503,20 @@ button.category-card {
   background:
     linear-gradient(to bottom, transparent 34%, #8d8d8d 34%, #d0d0d0 38%, #6f6f6f 42%, transparent 42%),
     linear-gradient(90deg, transparent 46%, rgba(60, 35, 15, 0.55) 46% 54%, transparent 54%),
-    linear-gradient(90deg, #a87943, #e2bd8e 40%, #c99a62 70%, #9a6c3b);
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28), rgba(255, 255, 255, 0.32) 40%, rgba(255, 255, 255, 0.08) 70%, rgba(0, 0, 0, 0.3)),
+    var(--pin, #e0a43a);
   box-shadow: 2px 3px 4px rgba(0, 0, 0, 0.45);
   z-index: 2;
   pointer-events: none;
 }
+
+/* painted clothespins: a different colour down the line */
+.product, .category-card { --pin: #e8574f; }
+.product:nth-child(6n+2), .category-card:nth-child(6n+2) { --pin: #f2b33d; }
+.product:nth-child(6n+3), .category-card:nth-child(6n+3) { --pin: #4fb3a6; }
+.product:nth-child(6n+4), .category-card:nth-child(6n+4) { --pin: #f08bb0; }
+.product:nth-child(6n+5), .category-card:nth-child(6n+5) { --pin: #5b8fd9; }
+.product:nth-child(6n), .category-card:nth-child(6n) { --pin: #8cc152; }
 
 /* product photos: instant photos hanging from the pin */
 .product-photo {
