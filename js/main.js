@@ -25,7 +25,62 @@ if (overlay) {
   let currentImages = [];
   let currentIndex = 0;
 
+  // Balloons: a product-photo button can list photos that have a hook:
+  //   data-balloons="images/a.jpg 590 472, images/b.jpg 975 512"
+  // The two numbers are where the top of the hook is in that photo, in
+  // the photo's own pixels (across, down). While the mouse is over the
+  // photo (or after a tap on a phone) two balloons float up from there.
+  let balloonHooks = {};
+  imgEl.insertAdjacentHTML('afterend', `
+    <svg class="lightbox-balloons" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="balloon-navy" cx="35%" cy="28%" r="75%">
+          <stop offset="0" stop-color="#7f93cf"/><stop offset=".28" stop-color="#34477f"/><stop offset="1" stop-color="#141c3b"/>
+        </radialGradient>
+        <radialGradient id="balloon-silver" cx="35%" cy="28%" r="75%">
+          <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#cfd3da"/><stop offset="1" stop-color="#7d838f"/>
+        </radialGradient>
+      </defs>
+      <g class="balloon-spot">
+      <g class="balloon"><g class="balloon-sway">
+        <path class="balloon-string" d="M155 -160 C 145 -92, 50 -82, 0 0"/>
+        <path d="M155 -176 l-13 20 h26 z" fill="#8b919c"/>
+        <ellipse cx="155" cy="-302" rx="106" ry="128" fill="url(#balloon-silver)"/>
+        <ellipse cx="116" cy="-360" rx="17" ry="28" fill="#fff" opacity=".75" transform="rotate(28 116 -360)"/>
+      </g></g>
+      <g class="balloon balloon-late"><g class="balloon-sway">
+        <path class="balloon-string" d="M-110 -136 C -105 -72, -30 -72, 0 0"/>
+        <path d="M-110 -154 l-14 21 h28 z" fill="#1a2447"/>
+        <ellipse cx="-110" cy="-294" rx="118" ry="142" fill="url(#balloon-navy)"/>
+        <ellipse cx="-154" cy="-358" rx="18" ry="31" fill="#fff" opacity=".55" transform="rotate(28 -154 -358)"/>
+      </g></g>
+      </g>
+    </svg>`);
+  const balloonsEl = overlay.querySelector('.lightbox-balloons');
+  const balloonSpot = balloonsEl.querySelector('.balloon-spot');
+
+  // Lay the balloon drawing exactly over the photo, inside its border.
+  function placeBalloons() {
+    const hook = balloonHooks[currentImages[currentIndex]];
+    const show = !overlay.hidden && hook !== undefined;
+    balloonsEl.style.display = show ? 'block' : 'none';
+    if (!show) return;
+    // Size the balloons to fit in the space above the hook (the drawing
+    // is 440 tall).
+    const [x, y] = hook;
+    balloonsEl.setAttribute('viewBox', `0 0 ${imgEl.naturalWidth} ${imgEl.naturalHeight}`);
+    balloonSpot.setAttribute('transform', `translate(${x} ${y}) scale(${(y * 0.94) / 440})`);
+    balloonsEl.style.left = `${imgEl.offsetLeft + imgEl.clientLeft}px`;
+    balloonsEl.style.top = `${imgEl.offsetTop + imgEl.clientTop}px`;
+    balloonsEl.style.width = `${imgEl.clientWidth}px`;
+    balloonsEl.style.height = `${imgEl.clientHeight}px`;
+  }
+
+  imgEl.addEventListener('load', placeBalloons);
+  window.addEventListener('resize', placeBalloons);
+
   function render() {
+    balloonsEl.style.display = 'none'; // back once the new photo loads
     imgEl.src = currentImages[currentIndex];
     counterEl.textContent = currentImages.length > 1
       ? `${currentIndex + 1} / ${currentImages.length}`
@@ -65,6 +120,11 @@ if (overlay) {
     const photoBtn = event.target.closest('[data-images]');
     if (photoBtn) {
       const images = photoBtn.dataset.images.split(',').map((s) => s.trim());
+      balloonHooks = {};
+      (photoBtn.dataset.balloons || '').split(',').forEach((entry) => {
+        const [photo, x, y] = entry.trim().split(/\s+/);
+        if (photo) balloonHooks[photo] = [Number(x), Number(y)];
+      });
       open(images);
     }
   });
