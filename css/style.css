@@ -632,6 +632,12 @@ button.category-card {
   .category-name { font-size: 22px; }
   .product-grid { --gap: 28px; row-gap: 64px; }
   .product, .product-grid--2 .product { flex-basis: calc((100% - var(--gap)) / 2); }
+  .product { min-width: 0; }               /* a long title can't push a card wider than its column */
+  .product-name { overflow-wrap: break-word; }
+  /* narrow cards: keep the picture window the photo's own shape (1 : 1.08)
+     inside the frame, so the bottoms of the earrings are never trimmed */
+  .product-photo { aspect-ratio: auto; }
+  .product-photo img { position: static; inset: auto; display: block; height: auto; aspect-ratio: 1 / 1.08; }
   /* on phones everything is 2 per row and the same size: switch off the
      3-per-row rule (an odd last photo simply hangs centred) */
   .product-grid:not(.product-grid--2):has(> .product:first-child:nth-last-child(3n+1):not(:only-child)) > .product:nth-last-child(-n+4) {
