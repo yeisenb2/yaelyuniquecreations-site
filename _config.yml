@@ -1,0 +1,7 @@
+# Files GitHub Pages should not publish
+exclude:
+  - order-worker
+  - checkout-worker
+  - package.json
+  - wrangler.jsonc
+  - .assetsignore

@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=chalk37">
+  <link rel="stylesheet" href="css/style.css?v=chalk48">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 </head>
 <body>
@@ -28,7 +28,8 @@
     <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="mystory.html">Our Story</a>
-      <a href="order.html">Order</a>
+      <a href="order.html">How to Order</a>
+      <a href="request.html">My Order<span class="request-count"></span></a>
     </nav>
   </header>
 
@@ -42,7 +43,7 @@
 
   <section class="products">
   <div class="product-grid">
-  <article class="product">
+  <article class="product" data-upload="picture">
         <button type="button" class="product-photo" data-images="images/gifts-clock-MG1.jpg,images/gifts-clock-MG2.jpg,images/gifts-clock-MG3.jpg">
           <img src="images/gifts-clock-MG1.jpg" alt="Custom clock">
         </button>
@@ -50,7 +51,7 @@
         <p class="product-detail">Wood &middot; $39-$60</p>
         <p class="product-note">Wedding photo, wedding invitation, your design — this clock can be customized however you like. Comes with a small matching coaster, made from the same cut.</p>
       </article>
-         <article class="product">
+         <article class="product" data-upload="logo">
           <button type="button" class="product-photo" data-images="images/gifts-board1.jpg,images/gifts-board2.jpg,images/gifts-board3.jpg">
           <img src="images/gifts-board1.jpg" alt="Cutting board">
           </button>
@@ -58,7 +59,7 @@
         <p class="product-detail">Bamboo wood &middot; $18</p>
         <p class="product-note">(Or cheeseboard. Or challahboard. Many different styles available.)</p>
       </article>
-         <article class="product">
+         <article class="product" data-upload="logo">
           <button type="button" class="product-photo" data-images="images/gifts-dogtag1.jpg,images/gifts-dogtag2.jpg">
           <img src="images/gifts-dogtag1.jpg" alt="dog tag">
           </button>
@@ -66,7 +67,7 @@
         <p class="product-detail">PLA &middot; $12 - $21</p>
         <p class="product-note">Name tag, ID tag, or just for fun — customize the text and shape to match your dog.</p>
       </article>
-         <article class="product">
+         <article class="product" data-upload="picture">
           <button type="button" class="product-photo" data-images="images/gifts-travel1.jpg?v=2,images/gifts-travel2.jpg?v=2,images/gifts-travel3.jpg?v=2,images/gifts-travel4.jpg?v=2,images/gifts-travel6.jpg?v=2,images/gifts-travel7.jpg?v=2,images/gifts-travel9.jpg?v=2,images/gifts-travel10.jpg?v=2">
           <img src="images/gifts-travel1.jpg?v=2" alt="travel gift">
           </button>
@@ -74,7 +75,7 @@
         <p class="product-detail">Wood &middot; $39 - $60</p>
         <p class="product-note">The perfect gift for your travel-obsessed friend. Text, photos, design — all customizable.</p>
       </article>
-         <article class="product">
+         <article class="product" data-upload="picture">
           <button type="button" class="product-photo" data-images="images/gifts-bookmark5.jpg,images/gifts-bookmark1.jpg,images/gifts-bookmark2.jpg,images/gifts-bookmark6.jpg">
           <img src="images/gifts-bookmark5.jpg" alt="Personalized bookmarks with blue ribbons">
           </button>
@@ -82,7 +83,7 @@
         <p class="product-detail">Wood, acrylic &middot; $9 - $24</p>
         <p class="product-note">A name, a favorite quote, a tiny design — made for the reader in your life.</p>
       </article>
-          <article class="product">
+          <article class="product" data-upload="picture">
           <button type="button" class="product-photo" data-images="images/gifts-picture_text.jpg?v=2">
           <img src="images/gifts-picture_text.jpg?v=2" alt="photo_gift">
           </button>
@@ -90,7 +91,7 @@
         <p class="product-detail">Wood &middot; $36-$42</p>
         <p class="product-note">A photograph, a favorite quote, a design - all customizable.</p>
       </article>
-      <article class="product">
+      <article class="product" data-upload="picture">
         <button type="button" class="product-photo" data-images="images/Thank_you1.jpg?v=2,images/Thank_you2.jpg?v=2">
           <img src="images/Thank_you1.jpg?v=2" alt="Thank you plaques">
         </button>
@@ -101,12 +102,11 @@
     </div>
   </section>
 
-  <section class="order" id="order">
-    <h2>How to order</h2>
-    <p>Online checkout is on its way — for now, message <strong>@yaelyuniquecreations</strong> on Instagram or email <a href="mailto:eisenbergyael@gmail.com"><strong>eisenbergyael@gmail.com</strong></a> with the piece you'd like, and we'll take it from there.</p>
+  <section class="order order-short" id="order">
     <p class="order-custom">Every piece can be customized to your heart's desire.</p>
-    <a href="https://instagram.com/yaelyuniquecreations" target="_blank" rel="noopener" class="btn btn-primary">Message me on Instagram</a>
-    <a href="mailto:eisenbergyael@gmail.com" class="btn btn-primary">Email me</a>
+    <p class="order-questions">Questions? Thoughts?</p>
+    <a href="https://instagram.com/yaelyuniquecreations" target="_blank" rel="noopener" class="btn btn-primary">Message us on Instagram</a>
+    <a href="mailto:yaelyuniquecreations@yaeleisenberg.com" class="btn btn-primary">Email us</a>
   </section>
 
   <footer class="site-footer">
@@ -123,5 +123,7 @@
   </div>
 
   <script src="js/main.js?v=3"></script>
+
+  <script src="js/request.js?v=7"></script>
 </body>
 </html>

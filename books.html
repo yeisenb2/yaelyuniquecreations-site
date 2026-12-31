@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=chalk37">
+  <link rel="stylesheet" href="css/style.css?v=chalk48">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
 </head>
@@ -30,7 +30,8 @@
     <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="mystory.html">Our Story</a>
-      <a href="order.html">Order</a>
+      <a href="order.html">How to Order</a>
+      <a href="request.html">My Order<span class="request-count"></span></a>
     </nav>
   </header>
 
@@ -41,7 +42,7 @@
 
   <section class="products">
     <div class="product-grid">
-      <article class="product">
+      <article class="product" data-upload="picture">
         <button type="button" class="product-photo" data-images="images/barmitzvah_book1.jpg,images/barmitzvah_book2.jpg,images/barmitzvah_book3.jpg,images/barmitzvah_book4.jpg,images/barmitzvah_book5.jpg">
           <img src="images/barmitzvah_book1.jpg" alt="Bar Mitzvah Welcome Book">
         </button>
@@ -49,7 +50,7 @@
         <p class="product-detail">Wood &middot; $99</p>
         <p class="product-note">A book to welcome all the guests, filled with mazel tovs his future teenage insomniac self will appreciate. Blue and white spine, for Yisrael.</p>
       </article>
-      <article class="product">
+      <article class="product" data-upload="picture">
         <button type="button" class="product-photo" data-images="images/sapir_book1.jpg,images/sapir_book2.jpg,images/sapir_book3.jpg,images/sapir_book4.jpg,images/sapir_book_room.jpg">
           <img src="images/sapir_book1.jpg" alt="Guest Book">
         </button>
@@ -57,7 +58,7 @@
         <p class="product-detail">Wood &middot; $99</p>
         <p class="product-note">A guest book with the couple's story on the cover and room inside for everyone else's. Makes a great belated wedding gift if you forgot to get them something on their special day.</p>
       </article>
-      <article class="product">
+      <article class="product" data-upload="picture">
         <button type="button" class="product-photo" data-images="images/estie_book1.jpg?v=5,images/estie_book2.jpg?v=5,images/estie_book3.jpg?v=5,images/estie_book4.jpg?v=5,images/estie_book_open.jpg?v=5">
           <img src="images/estie_book1.jpg?v=5" alt="Bas Mitzvah Israel Trip Scrapbook">
         </button>
@@ -68,12 +69,11 @@
     </div>
   </section>
 
-  <section class="order" id="order">
-    <h2>How to order</h2>
-    <p>Online checkout is on its way — for now, message <strong>@yaelyuniquecreations</strong> on Instagram or email <a href="mailto:eisenbergyael@gmail.com"><strong>eisenbergyael@gmail.com</strong></a> with the piece you'd like, and we'll take it from there.</p>
+  <section class="order order-short" id="order">
     <p class="order-custom">Every piece can be customized to your heart's desire.</p>
-    <a href="https://instagram.com/yaelyuniquecreations" target="_blank" rel="noopener" class="btn btn-primary">Message me on Instagram</a>
-    <a href="mailto:eisenbergyael@gmail.com" class="btn btn-primary">Email me</a>
+    <p class="order-questions">Questions? Thoughts?</p>
+    <a href="https://instagram.com/yaelyuniquecreations" target="_blank" rel="noopener" class="btn btn-primary">Message us on Instagram</a>
+    <a href="mailto:yaelyuniquecreations@yaeleisenberg.com" class="btn btn-primary">Email us</a>
   </section>
 
   <p class="photo-credits">Photo credits, sample scrapbook page: Kotel by <a href="https://commons.wikimedia.org/wiki/File:9674780415_August_2013_in_Jerusalem.jpg" target="_blank" rel="noopener">blipsman</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>); Kever Rochel by <a href="https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_18480_Rachels_Tomb_Score.jpg" target="_blank" rel="noopener">אירית לוי</a> (<a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>); Maaras HaMachpela by <a href="https://commons.wikimedia.org/wiki/File:%D7%9E%D7%A2%D7%A8%D7%AA_%D7%94%D7%9E%D7%9B%D7%A4%D7%9C%D7%94.JPG" target="_blank" rel="noopener">דוד קורצוג</a> (CC0); Migdal David by <a href="https://commons.wikimedia.org/wiki/File:Jerusalem-Tower-of-David-V2-312.jpg" target="_blank" rel="noopener">Bukvoed</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); Shuk Machane Yehuda by <a href="https://commons.wikimedia.org/wiki/File:Mahan%C3%A9_Yehuda_Market_-_Jerusalem_Israel_(1288543662).jpg" target="_blank" rel="noopener">David King</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>). From Wikimedia Commons, cropped and resized.</p>
@@ -92,5 +92,7 @@
   </div>
 
   <script src="js/main.js?v=3"></script>
+
+  <script src="js/request.js?v=7"></script>
 </body>
 </html>

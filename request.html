@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Order — yaelyuniquecreations</title>
+  <meta name="description" content="Custom 3D-printed and laser-cut gifts, made by hand. If you can conceive it, we can achieve it.">
+  <meta property="og:title" content="YaelYuniqueCreations">
+  <meta property="og:description" content="Custom 3D-printed and laser-cut gifts, made by hand. If you can conceive it, we can achieve it.">
+  <meta property="og:image" content="https://yaelyuniquecreations.yaeleisenberg.com/images/menora-boat3.jpg">
+  <meta property="og:url" content="https://yaelyuniquecreations.yaeleisenberg.com/request.html">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=chalk48">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="wordmark">
+      <img src="images/logo-color.svg?v=3" alt="" class="wordmark-icon">
+      yaelyuniquecreations
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="mystory.html">Our Story</a>
+      <a href="order.html">How to Order</a>
+      <a href="request.html" class="active-nav">My Order<span class="request-count"></span></a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <a href="index.html" class="breadcrumb">&larr; Home</a>
+  </div>
+
+  <section class="cart" id="request">
+    <div class="request-open">
+      <h2>My Order</h2>
+      <p class="cart-empty" hidden>Nothing here yet. <a href="index.html#catalog">Browse the pieces &rarr;</a></p>
+      <ul class="cart-items"></ul>
+      <div class="idea buy" id="idea">
+        <h3>Have an idea? Let's make it together!</h3>
+        <p>Don't see it on the site?<br>Tell us what you're dreaming of, and we'll design it for you.</p>
+        <button type="button" class="idea-open buy-open">Tell us your idea</button>
+        <form class="idea-form buy-form" hidden></form>
+        <p class="idea-done buy-done" role="status" hidden>Added! Fill in your details below and send your request.</p>
+      </div>
+      <form class="request-form" hidden>
+        <fieldset class="request-fields">
+          <legend>About you</legend>
+          <label>Your name <input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Best way to talk it over
+            <select name="reach"><option>Email</option><option>Phone call</option><option>WhatsApp</option></select></label>
+          <label><span>Email <span class="email-optional" hidden>(optional, for a copy of your request)</span></span> <input type="email" name="email" autocomplete="email" maxlength="150" required></label>
+          <label><span><span class="phone-word">Phone</span> <span class="phone-optional">(optional)</span></span> <input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+          <label>When do you need it by? (optional) <input type="date" name="needed"></label>
+        </fieldset>
+        <fieldset class="cart-delivery">
+          <legend>Delivery</legend>
+          <label><input type="radio" name="delivery" value="ship" checked> Ship to me</label>
+          <label><input type="radio" name="delivery" value="pickup"> Local pickup in Crown Heights &middot; free</label>
+          <label class="request-zip">ZIP code, so we can work out shipping <input type="text" name="zip" autocomplete="postal-code" maxlength="12"></label>
+        </fieldset>
+        <label class="request-message">Anything else we should know? (optional)
+          <textarea name="message" rows="3" maxlength="1500"></textarea></label>
+        <label class="request-trap" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <dl class="cart-totals">
+          <dt>Pieces</dt><dd class="est-pieces"></dd>
+          <dt class="est-shipping-label">Shipping</dt><dd class="est-shipping"></dd>
+          <dt class="cart-total-label">Estimate</dt><dd class="cart-total est-total"></dd>
+        </dl>
+        <p class="request-note"><strong>This is an estimate.</strong> YaelYuniqueCreations will confirm the final price with you before you pay.</p>
+        <button type="submit" class="btn btn-primary request-send">Send my request</button>
+        <p class="cart-message" role="status"></p>
+      </form>
+    </div>
+    <div class="request-sent cart-thanks" hidden>
+      <h2 tabindex="-1">We received your order request!</h2>
+      <p>Your request number is <strong class="sent-number"></strong>.<span class="sent-copy"> A copy is on its way to <span class="sent-email"></span>.</span></p>
+      <p>YaelYuniqueCreations will be in touch soon to talk over the details and confirm your final price. Nothing is charged until you approve it.</p>
+      <p class="story-cta"><a href="index.html#catalog">Keep browsing &rarr;</a></p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 YaelYuniqueCreations</span>
+    <a href="https://instagram.com/yaelyuniquecreations" target="_blank" rel="noopener" aria-label="@yaelyuniquecreations on Instagram"><svg class="footer-ig" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@yaelyuniquecreations</a>
+  </footer>
+
+  <script src="js/main.js?v=3"></script>
+
+  <script src="js/request.js?v=7"></script>
+</body>
+</html>

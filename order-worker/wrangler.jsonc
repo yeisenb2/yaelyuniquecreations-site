@@ -1,0 +1,20 @@
+{
+  // Emails order requests from the My order page. Takes no payments.
+  "name": "yaelyuniquecreations-orders",
+  "main": "src/index.js",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    // the shop's address (it must be able to receive mail before this goes live)
+    "ORDER_TO": "yaelyuniquecreations@yaeleisenberg.com",
+    // mail.yaeleisenberg.com is the domain verified in Resend
+    "ORDER_FROM": "YaelYuniqueCreations <orders@mail.yaeleisenberg.com>"
+  },
+  // the address the My Order page sends to (directly under yaeleisenberg.com so the existing certificate covers it)
+  "routes": [{ "pattern": "orders.yaeleisenberg.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  // at most 5 requests a minute from one visitor
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
+  // The email key is NOT stored here. Save it with:  npx wrangler secret put RESEND_API_KEY
+}

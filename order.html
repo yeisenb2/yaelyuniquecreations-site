@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=chalk37">
+  <link rel="stylesheet" href="css/style.css?v=chalk48">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 </head>
 <body>
@@ -28,7 +28,8 @@
     <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="mystory.html">Our Story</a>
-      <a href="order.html" class="active-nav">Order</a>
+      <a href="order.html" class="active-nav">How to Order</a>
+      <a href="request.html">My Order<span class="request-count"></span></a>
     </nav>
   </header>
 
@@ -37,11 +38,20 @@
   </div>
 
   <section class="order" id="order">
-    <h2>How to order</h2>
-    <p>Online checkout is on its way — for now, message <strong>@yaelyuniquecreations</strong> on Instagram or email <a href="mailto:eisenbergyael@gmail.com"><strong>eisenbergyael@gmail.com</strong></a> with the piece you'd like, and we'll take it from there.</p>
-    <p class="order-custom">Every piece can be customized to your heart's desire.</p>
-    <a href="https://instagram.com/yaelyuniquecreations" target="_blank" rel="noopener" class="btn btn-primary">Message me on Instagram</a>
-    <a href="mailto:eisenbergyael@gmail.com" class="btn btn-primary">Email me</a>
+    <h2>How to Order</h2>
+    <ol class="order-steps">
+      <li><strong>Click Order on each piece you love.</strong> Tell us how you'd like it customized, and upload your pictures for the pieces that use them.</li>
+      <li><strong>Go to <a href="request.html">My Order</a> to see your estimate and send your request.</strong> There's nothing to pay yet.</li>
+      <li><strong>We talk it over.</strong> YaelYuniqueCreations will get in touch to work out the details and confirm the final price.</li>
+      <li><strong>You approve and pay,</strong> and we start making it.</li>
+    </ol>
+    <a href="index.html#catalog" class="btn btn-primary">Browse the pieces</a>
+    <a href="request.html" class="btn btn-primary">See my order</a>
+    <p class="order-ask">Have something else in mind?</p>
+    <a href="request.html#idea" class="btn btn-primary">Request a custom-made item</a>
+    <p class="order-questions">Questions? Thoughts?</p>
+    <a href="https://instagram.com/yaelyuniquecreations" target="_blank" rel="noopener" class="btn btn-primary">Message us on Instagram</a>
+    <a href="mailto:yaelyuniquecreations@yaeleisenberg.com" class="btn btn-primary">Email us</a>
   </section>
 
   <footer class="site-footer">
@@ -50,5 +60,7 @@
   </footer>
 
   <script src="js/main.js?v=3"></script>
+
+  <script src="js/request.js?v=7"></script>
 </body>
 </html>
