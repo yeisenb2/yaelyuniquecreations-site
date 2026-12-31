@@ -407,6 +407,15 @@ button.category-card {
 .footer-ig { flex: none; }   /* drawn in the link's own colour, so it turns yellow on hover too */
 .site-footer a:hover { color: var(--chalk-yellow); }
 
+/* photographers whose pictures appear in a sample scrapbook page */
+.photo-credits {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px 20px;
+  font-size: 14px;
+  color: var(--chalk-dim);
+}
+
 /* ---------- Category subpages ---------- */
 .page-header {
   padding: 48px 48px 0;
@@ -663,7 +672,7 @@ button.category-card {
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding: 56px 24px; text-align: center; }
   .hero-lede { margin-inline: auto; }
-  .site-header, .catalog, .process, .order, .site-footer, .page-header, .products { padding-left: 24px; padding-right: 24px; }
+  .site-header, .catalog, .process, .order, .site-footer, .photo-credits, .page-header, .products { padding-left: 24px; padding-right: 24px; }
   .site-header { flex-direction: column; align-items: flex-start; gap: 16px; }
   .main-nav { gap: 20px; }
   .category-grid { --gap: 28px; row-gap: 56px; }
