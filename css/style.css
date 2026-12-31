@@ -817,6 +817,24 @@ button.category-card {
 .order .order-ask { margin: 36px 0 14px; }
 .order .btn + .order-questions { margin-top: 36px; }
 
+/* ---------- Buttons to the other categories (bottom of each category page) ---------- */
+.more-categories { padding: 0 24px 72px; text-align: center; }
+.more-categories h2 { font-size: 28px; margin: 0 0 22px; }
+/* fixed rows of 2 or 3, so no button is ever alone on a row; on a very narrow
+   phone a long name wraps inside its button instead */
+.more-categories-links { display: grid; gap: 16px; }
+.more-row { display: flex; justify-content: center; align-items: center; gap: 18px; }
+.more-categories .btn { font-size: 18px; padding: 8px 20px; }
+.more-categories .btn:nth-child(even) { transform: rotate(1deg); }
+.more-categories .btn:nth-child(even):hover { transform: rotate(-1deg) scale(1.03); }
+
+/* Photo credits tucked behind a tiny link (Books page) */
+details.photo-credits { text-align: center; }
+.photo-credits summary { display: inline-block; cursor: pointer; font-size: 14px; padding: 6px 8px; text-decoration: underline; list-style: none; }
+.photo-credits summary::-webkit-details-marker { display: none; }
+.photo-credits summary:hover { color: var(--chalk-yellow); }
+.photo-credits p { max-width: 760px; margin: 8px auto 0; }
+
 /* ---------- Responsive (keep this block LAST) ---------- */
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding: 56px 24px; text-align: center; }
@@ -842,6 +860,7 @@ button.category-card {
     margin-inline: 0;
   }
   .process-steps { grid-template-columns: 1fr; }
+  .more-categories { padding-inline: 12px; }
   .cart { padding-left: 24px; padding-right: 24px; }
   .request-fields { grid-template-columns: 1fr; }
   .story-photos { float: none; width: 100%; margin: 8px 0 32px; }
@@ -854,5 +873,7 @@ button.category-card {
 @media (max-width: 480px) {
   .main-nav { gap: 6px 14px; }
   .main-nav a { font-size: 17px; }
+  .more-row { gap: 10px; }
+  .more-categories .btn { font-size: 16px; padding: 9px 9px; }
   .order-ask + .btn { padding-inline: 16px; margin-inline: 0; }   /* room for the long label on one line */
 }
