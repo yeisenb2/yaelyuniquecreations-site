@@ -870,9 +870,14 @@ details.photo-credits { text-align: center; }
   .process + .boutiques { padding-top: 8px; }
   .process + .boutiques .category-grid { margin-top: 64px; }
 }
+/* phones: all five menu links stay on one line, sized to the screen
+   (with room for the "(12)" item count after My Order) */
+@media (max-width: 560px) {
+  .site-header { padding-left: 12px; padding-right: 12px; }
+  .main-nav { font-size: min(18px, calc((100vw - 54px) / 22.6)); gap: 0.6em; flex-wrap: nowrap; }
+  .main-nav a { font-size: inherit; }
+}
 @media (max-width: 480px) {
-  .main-nav { gap: 6px 14px; }
-  .main-nav a { font-size: 17px; }
   .more-row { gap: 10px; }
   .more-categories .btn { font-size: 16px; padding: 9px 9px; }
   .order-ask + .btn { padding-inline: 16px; margin-inline: 0; }   /* room for the long label on one line */
